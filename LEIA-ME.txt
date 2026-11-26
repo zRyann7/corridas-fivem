@@ -1,0 +1,22 @@
+MAPA E CORRIDAS
+
+
+mapa.webp     Mapa da cidade, 8192 x 8192 px.
+corridas.js   os mesmos dados, para o index.html abrir direto do arquivo.
+corridas.json 139 corridas (86 de voltas, 53 de ponto a ponto).
+
+FORMATO DE CADA CORRIDA
+  { "id", "name", "type": "laps" | "sprint", "laps",
+    "checkpoints": [ { "x", "y" }, ... ] }
+
+- x e y são coordenadas do mundo do jogo (GTA/FiveM).
+- A ordem dos checkpoints é a ordem oficial da corrida. O primeiro é a largada.
+- "active" vem false em todas: pode ignorar.
+
+COMO PÔR UM CHECKPOINT NO MAPA (coordenada do jogo -> pixel do mapa.webp)
+  px = (x + 5697.79) * 0.6594061
+  py = (8377.30 - y) * 0.6594061
+O y é invertido porque no jogo ele cresce para o norte e na imagem cresce para baixo.
+
+Alguns checkpoints (cerca de 400) ficam numa região fora do mapa original
+e podem cair fora da imagem.
