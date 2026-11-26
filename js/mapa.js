@@ -323,12 +323,13 @@ export class MapaCorridas {
     const ctx = this.ctx;
     const s = sobre || selecionado ? 1.25 : 1;
     const topo = y - 18 * s;
-    const fw = 13 * s;
+    const fw = 14 * s;
     const fh = 9 * s;
-    const onda = 2.2 * s;
-    const cor = selecionado ? '#5813d6' : '#2d05df';
+    const cor = selecionado ? '#00D8FF' : '#2E6BFF';
 
     ctx.lineJoin = ctx.lineCap = 'round';
+
+    // Mastro
     ctx.strokeStyle = 'rgba(4,6,12,.85)';
     ctx.lineWidth = 3.5;
     ctx.beginPath();
@@ -336,11 +337,11 @@ export class MapaCorridas {
     ctx.lineTo(x, topo);
     ctx.stroke();
 
+    // Triângulo da flâmula
     ctx.beginPath();
     ctx.moveTo(x, topo);
-    ctx.bezierCurveTo(x + fw * 0.4, topo - onda, x + fw * 0.6, topo + onda, x + fw, topo);
-    ctx.lineTo(x + fw, topo + fh);
-    ctx.bezierCurveTo(x + fw * 0.6, topo + fh + onda, x + fw * 0.4, topo + fh - onda, x, topo + fh);
+    ctx.lineTo(x + fw, topo + fh * 0.5);
+    ctx.lineTo(x, topo + fh);
     ctx.closePath();
 
     if (sobre || selecionado) {
@@ -355,9 +356,10 @@ export class MapaCorridas {
     ctx.fillStyle = cor;
     ctx.fill();
     ctx.lineWidth = 1;
-    ctx.strokeStyle = sobre || selecionado ? '#FFFFFF' : 'rgba(232,239,250,.55)';
+    ctx.strokeStyle = sobre || selecionado ? '#FFFFFF' : 'rgba(232,239,250,.65)';
     ctx.stroke();
 
+    // Linha clara do mastro e ponto na base
     ctx.strokeStyle = selecionado ? '#FFFFFF' : '#CFE0FF';
     ctx.lineWidth = 1.6;
     ctx.beginPath();
@@ -369,9 +371,6 @@ export class MapaCorridas {
     ctx.arc(x, y, selecionado ? 3 : 2.2, 0, Math.PI * 2);
     ctx.fillStyle = cor;
     ctx.fill();
-    ctx.lineWidth = 1;
-    ctx.strokeStyle = 'rgba(4,6,12,.9)';
-    ctx.stroke();
   }
 
   #animarRota() {
